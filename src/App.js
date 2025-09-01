@@ -1,23 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { Routes, Route, Link } from "react-router-dom";
+import ShortenerPage from "./pages/ShortenerPage";
+import Redirector from "./pages/Redirector";
+import StatsPage from "./pages/StatsPage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: 20 }}>
+      <h1>URL Shortener App</h1>
+
+      <nav style={{ marginBottom: 20 }}>
+        <Link to="/" style={{ marginRight: 10 }}>Shorten</Link>
+        <Link to="/stats">Stats</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<ShortenerPage />} />
+        <Route path="/stats" element={<StatsPage />} />
+        <Route path="/:code" element={<Redirector />} />
+      </Routes>
     </div>
   );
 }
